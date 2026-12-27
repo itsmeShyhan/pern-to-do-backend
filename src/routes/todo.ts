@@ -1,10 +1,44 @@
 import { Router } from "express";
+import { pool } from "../db.js";
 
 export const todo: Router = Router();
 
-todo.get('/', (req, res) => {
+
+
+// const name = await pool.query('select $1::text as name', ['brianc'])
+
+// Get all tasks
+todo.get('/', async (req, res) => {
+    const time = await pool.query('SELECT * FROM todo')
+    console.log(time)
     res.json({
         status: "ok"
     })
 })
+
+// Add a task
+todo.post('/', async (req, res) => {
+    const {description, completed} = req.body;
+    const time = await pool.query(`INSERT INTO todo (description, completed) VALUES ($1, $2) RETURNING *`, [description, completed || false])
+    res.json(time.rows[0])
+})
+
+// Delete a task
+todo.delete('/:id', async (req, res) => {
+    const {id} = req.params;
+    const time = await pool.query(`DELETE FROM todo WHERE todo_id=$1 RETURNING *`, [id])
+    res.json(time.rows[0])
+})
+
+
+
+// Update a task
+todo.put('/:id', async (req, res) => {
+    const {id} = req.params;
+    const {description, completed} = req.body;
+
+    const time = await pool.query(`UPDATE todo SET description=$2, completed=$3 WHERE todo_id=$1 RETURNING *`, [id, description, completed])
+    res.json(time.rows[0])
+})
+
 
