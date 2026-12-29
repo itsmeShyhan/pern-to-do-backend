@@ -1,5 +1,7 @@
 import { Router } from "express";
 import { pool } from "../db.js";
+import { validateBody } from "../middleware/validate.js";
+import { createTaskSchema } from "../schemas/task.js";
 
 export const todo: Router = Router();
 
@@ -15,7 +17,7 @@ todo.get('/', async (req, res) => {
 })
 
 // Add a task
-todo.post('/',  async (req, res) => {
+todo.post('/', validateBody(createTaskSchema), async (req, res) => {
     const {description, completed} = req.body;
     const time = await pool.query(`INSERT INTO todo (description, completed) VALUES ($1, $2) RETURNING *`, [description, completed || false])
     res.json(time.rows[0])
