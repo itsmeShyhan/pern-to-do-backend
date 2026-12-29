@@ -11,9 +11,7 @@ export const todo: Router = Router();
 todo.get('/', async (req, res) => {
     const time = await pool.query('SELECT * FROM todo')
     console.log(time)
-    res.json({
-        status: "ok"
-    })
+    res.json(time.rows)
 })
 
 // Add a task
