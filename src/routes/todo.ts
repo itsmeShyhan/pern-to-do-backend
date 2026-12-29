@@ -15,7 +15,7 @@ todo.get('/', async (req, res) => {
 })
 
 // Add a task
-todo.post('/', async (req, res) => {
+todo.post('/',  async (req, res) => {
     const {description, completed} = req.body;
     const time = await pool.query(`INSERT INTO todo (description, completed) VALUES ($1, $2) RETURNING *`, [description, completed || false])
     res.json(time.rows[0])
