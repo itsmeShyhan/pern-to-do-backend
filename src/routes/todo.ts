@@ -10,7 +10,7 @@ export const todo: Router = Router();
 // Get all tasks
 todo.get('/', async (req, res) => {
     const time = await pool.query('SELECT * FROM todo')
-    console.log(time)
+    // res.log.info("Getting all the properties")
     res.json(time.rows)
 })
 
